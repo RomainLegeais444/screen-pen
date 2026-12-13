@@ -8,6 +8,8 @@ final class Capture: NSObject, SCStreamDelegate, SCStreamOutput, SCRecordingOutp
 
     /// Fenêtres à ne jamais filmer ni capturer (le bandeau).
     var excludedWindowNumbers: () -> [Int] = { [] }
+    /// Fenêtres absentes des images mais visibles dans les vidéos (la loupe).
+    var excludedFromScreenshots: () -> [Int] = { [] }
 
     private var stream: SCStream?
     private var recordingOutput: SCRecordingOutput?
@@ -20,7 +22,7 @@ final class Capture: NSObject, SCStreamDelegate, SCStreamOutput, SCRecordingOutp
         guard ensureScreenAccess() else { return }
         Task { @MainActor in
             do {
-                let (filter, _) = try await self.filter(for: screen)
+                let (filter, _) = try await self.filter(for: screen, alsoExcluding: self.excludedFromScreenshots())
                 let scale = screen.backingScaleFactor
                 let zone = rect ?? CGRect(origin: .zero, size: screen.frame.size)
                 let config = SCStreamConfiguration()
@@ -148,13 +150,13 @@ final class Capture: NSObject, SCStreamDelegate, SCStreamOutput, SCRecordingOutp
 
     // MARK: Outils communs
 
-    @MainActor private func filter(for screen: NSScreen) async throws -> (SCContentFilter, SCDisplay) {
+    @MainActor func filter(for screen: NSScreen, alsoExcluding extra: [Int] = []) async throws -> (SCContentFilter, SCDisplay) {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
         let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
         guard let display = content.displays.first(where: { $0.displayID == id }) ?? content.displays.first else {
             throw NSError(domain: "ScreenPen", code: 2, userInfo: [NSLocalizedDescriptionKey: "Aucun écran disponible."])
         }
-        var numbers = excludedWindowNumbers()
+        var numbers = excludedWindowNumbers() + extra
         if let thumbnail = ThumbnailPanel.current { numbers.append(thumbnail.windowNumber) }
         let excludedIDs = Set(numbers.map { CGWindowID($0) })
         let excluded = content.windows.filter { excludedIDs.contains($0.windowID) }

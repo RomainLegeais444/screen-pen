@@ -42,7 +42,7 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         let wasEditing = editor != nil
         commitText()
         switch state.tool {
-        case .cursor:
+        case .cursor, .magnifier:
             return
         case .text:
             if !wasEditing { beginText(at: p) }

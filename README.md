@@ -21,19 +21,21 @@ Construite entièrement avec Claude Code, par un entrepreneur qui ne code pas. U
 4. **Annuler plutôt que gommer** : ⌘Z retire le dernier tracé, la corbeille efface tout.
 5. **Capturer** : glissez sur une zone, ou un clic pour tout l'écran. Une vignette s'affiche dans le coin, l'image est enregistrée et copiée dans le presse-papiers.
 6. **Filmer l'écran** : avec ou sans micro, son du Mac compris, minuteur rouge dans le bandeau (un clic dessus arrête).
-7. **Bandeau réduit** : repliez-le sur vos outils favoris, choisis dans le menu de l'icône crayon.
+7. **Grossir un détail** : la loupe suit la souris et agrandit ce qui est dessous, dessins compris (×1,5 à ×4, ⌃⌥ + molette). Elle apparaît dans les vidéos, pas dans les captures.
+8. **Bandeau réduit** : repliez-le sur vos outils favoris, choisis dans le menu de l'icône crayon.
 
 Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
 
 <p>
-<img src="docs/exemple-annotations.png" alt="Un tableau de bord annoté : chiffre entouré, ligne surlignée, flèche, texte et cadre" width="32%">
-<img src="docs/exemple-zone.png" alt="Sélection d'une zone à capturer" width="32%">
-<img src="docs/exemple-capture.png" alt="La vignette de la capture dans le coin de l'écran" width="32%">
+<img src="docs/exemple-annotations.png" alt="Un tableau de bord annoté : chiffre entouré, ligne surlignée, flèche, texte et cadre" width="49%">
+<img src="docs/exemple-loupe.png" alt="La loupe ronde grossit le chiffre entouré" width="49%">
+<img src="docs/exemple-zone.png" alt="Sélection d'une zone à capturer" width="49%">
+<img src="docs/exemple-capture.png" alt="La vignette de la capture dans le coin de l'écran" width="49%">
 </p>
 
 <p align="center"><img src="docs/toolbar.png" width="634" alt="Le bandeau complet de Screen Pen"></p>
 
-Appli de 2,2 Mo, 8 fichiers Swift, aucune dépendance. 19 tests automatiques.
+Appli de 2,2 Mo, 9 fichiers Swift, aucune dépendance. 25 tests automatiques.
 
 ## Raccourcis
 
@@ -43,10 +45,12 @@ Appli de 2,2 Mo, 8 fichiers Swift, aucune dépendance. 19 tests automatiques.
 | **⌃⌥S** | Capturer |
 | **⌃⌥R** | Lancer ou arrêter l'enregistrement |
 | **⌃⌥C** | Tout effacer |
+| **⌃⌥L** | Allumer ou éteindre la loupe |
+| **⌃⌥ + molette** | Changer le zoom de la loupe |
 | **⌘Z** | Annuler le dernier tracé (en mode dessin) |
-| **Échap** | Revenir à la souris |
+| **Échap** | Revenir à la souris, éteindre la loupe |
 
-⌘Z et Échap ne sont pris qu'en mode dessin : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
+⌘Z n'est pris qu'en mode dessin, Échap qu'en mode dessin ou loupe allumée : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
 
 ## Installer
 

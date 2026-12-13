@@ -13,8 +13,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var toolbar: ToolbarPanel!
     private var overlays: [OverlayPanel] = []
     private var statusItem: NSStatusItem!
+    private let magnifier = MagnifierController()
 
-    private enum Key: UInt32 { case draw = 1, undo, clear, capture, record, escape }
+    private enum Key: UInt32 { case draw = 1, undo, clear, capture, record, escape, magnifier }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         toolbar = ToolbarPanel()
@@ -30,11 +31,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             guard let toolbar = self?.toolbar else { return [] }
             return [toolbar.windowNumber]
         }
+        Capture.shared.excludedFromScreenshots = { [weak self] in
+            guard let magnifier = self?.magnifier else { return [] }
+            return [magnifier.windowNumber]
+        }
 
         rebuildOverlays()
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged),
                                                name: NSApplication.didChangeScreenParametersNotification, object: nil)
-        state.onChange { [weak self] in self?.applyTool() }
+        state.onChange { [weak self] in self?.applyTool(); self?.magnifier.sync() }
         setUpStatusItem()
         setUpHotKeys()
     }
@@ -44,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func screensChanged() {
         rebuildOverlays()
         keepToolbarOnScreen()
+        magnifier.screensChanged()
     }
 
     private func rebuildOverlays() {
@@ -75,14 +81,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let passThrough = state.tool == .cursor
         for panel in overlays { panel.ignoresMouseEvents = passThrough }
         canvases.forEach { $0.commitText() }
-        // Échap et ⌘Z ne sont pris qu'en mode dessin : en mode souris ils restent à l'appli en dessous.
-        if passThrough {
+        // Échap n'est pris que s'il a quelque chose à éteindre (dessin ou loupe), ⌘Z qu'en mode dessin.
+        if state.needsEscape {
+            HotKeys.shared.register(id: Key.escape.rawValue, key: kVK_Escape, modifiers: 0) { [weak self] in
+                self?.state.escape()
+            }
+        } else {
             HotKeys.shared.unregister(id: Key.escape.rawValue)
+        }
+        if passThrough {
             HotKeys.shared.unregister(id: Key.undo.rawValue)
         } else {
-            HotKeys.shared.register(id: Key.escape.rawValue, key: kVK_Escape, modifiers: 0) { [weak self] in
-                self?.state.tool = .cursor
-            }
             let z = HotKeys.keyCode(for: "z", fallback: kVK_ANSI_Z)
             HotKeys.shared.register(id: Key.undo.rawValue, key: z, modifiers: cmdKey) { [weak self] in
                 self?.state.undo()
@@ -124,6 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         keys.register(id: Key.clear.rawValue, key: kVK_ANSI_C, modifiers: mods) { [weak self] in self?.clearAll() }
         keys.register(id: Key.capture.rawValue, key: kVK_ANSI_S, modifiers: mods) { [weak self] in self?.state.tool = .capture }
         keys.register(id: Key.record.rawValue, key: kVK_ANSI_R, modifiers: mods) { [weak self] in self?.toggleRecording() }
+        keys.register(id: Key.magnifier.rawValue, key: kVK_ANSI_L, modifiers: mods) { [weak self] in self?.state.magnifierOn.toggle() }
     }
 
     // MARK: Menu de la barre des menus
@@ -150,6 +160,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let favoritesItem = NSMenuItem(title: "Favoris du bandeau réduit", action: nil, keyEquivalent: "")
         favoritesItem.submenu = favorites
         menu.addItem(favoritesItem)
+        let zooms = NSMenu()
+        for zoom in AppState.magnifierZooms {
+            let item = add(zooms, "×" + String(format: zoom == zoom.rounded() ? "%.0f" : "%.1f", zoom).replacingOccurrences(of: ".", with: ","), #selector(pickZoom(_:)))
+            item.representedObject = Double(zoom)
+            item.state = zoom == state.magnifierZoom ? .on : .off
+        }
+        let zoomItem = NSMenuItem(title: "Zoom de la loupe", action: nil, keyEquivalent: "")
+        zoomItem.submenu = zooms
+        menu.addItem(zoomItem)
         menu.addItem(.separator())
         add(menu, "Ouvrir le dossier des captures", #selector(openCaptures))
         add(menu, "Ouvrir le dossier des vidéos", #selector(openVideos))
@@ -186,6 +205,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         toolbar.setFavorite(tool, sender.state != .on)
     }
 
+    @objc private func pickZoom(_ sender: NSMenuItem) {
+        guard let zoom = sender.representedObject as? Double else { return }
+        state.magnifierZoom = CGFloat(zoom)
+    }
+
     private static func toolName(_ tool: Tool) -> String {
         switch tool {
         case .cursor: return "Souris"
@@ -197,6 +221,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .rect: return "Cadre"
         case .ellipse: return "Cercle"
         case .text: return "Texte"
+        case .magnifier: return "Loupe"
         case .capture: return "Capture"
         }
     }

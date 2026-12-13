@@ -2,6 +2,8 @@ import AppKit
 
 enum Tool: String, CaseIterable {
     case cursor, pen, highlighter, laser, line, arrow, rect, ellipse, text, capture
+    /// Pas un outil de dessin : le bouton allume ou éteint la loupe, par-dessus l'outil choisi.
+    case magnifier
 }
 
 struct Shape {
@@ -103,6 +105,32 @@ final class AppState {
     var copyCaptures: Bool = UserDefaults.standard.object(forKey: "copyCaptures") as? Bool ?? true {
         didSet { UserDefaults.standard.set(copyCaptures, forKey: "copyCaptures"); notify() }
     }
+    /// Loupe : lentille ronde qui suit la souris (jamais mémorisée allumée).
+    var magnifierOn = false { didSet { if magnifierOn != oldValue { notify() } } }
+    static let magnifierZooms: [CGFloat] = [1.5, 2, 3, 4]
+    var magnifierZoom: CGFloat = {
+        let saved = CGFloat(UserDefaults.standard.double(forKey: "magnifierZoom"))
+        return AppState.magnifierZooms.contains(saved) ? saved : 2
+    }() {
+        didSet { UserDefaults.standard.set(Double(magnifierZoom), forKey: "magnifierZoom"); notify() }
+    }
+
+    /// Échap n'est pris aux autres applis que s'il a quelque chose à éteindre.
+    var needsEscape: Bool { tool != .cursor || magnifierOn }
+
+    /// Échap : éteint la loupe et repasse en mode souris.
+    func escape() {
+        magnifierOn = false
+        tool = .cursor
+    }
+
+    /// Zoom suivant ou précédent, sans sortir des niveaux prévus.
+    func stepMagnifierZoom(up: Bool) {
+        let zooms = AppState.magnifierZooms
+        let index = zooms.firstIndex(of: magnifierZoom) ?? 1
+        magnifierZoom = zooms[max(0, min(zooms.count - 1, index + (up ? 1 : -1)))]
+    }
+
     var isRecording = false {
         didSet {
             guard isRecording != oldValue else { return }

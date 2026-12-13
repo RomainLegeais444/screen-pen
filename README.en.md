@@ -21,19 +21,21 @@ Built entirely with Claude Code, by an entrepreneur who does not code. Used ever
 4. **Undo instead of erase**: ⌘Z removes the last stroke, the trash clears everything.
 5. **Capture**: drag over a zone, or click once for the whole screen. A thumbnail shows up in the corner, the image is saved and copied to the clipboard.
 6. **Record the screen**: with or without the microphone, Mac sound included, with a red timer on the toolbar (click it to stop).
-7. **Folded toolbar**: fold it down to your favorite tools, picked from the pencil icon menu.
+7. **Zoom in on a detail**: the magnifier follows the mouse and enlarges what is under it, drawings included (×1.5 to ×4, ⌃⌥ + scroll wheel). It shows in recordings, not in captures.
+8. **Folded toolbar**: fold it down to your favorite tools, picked from the pencil icon menu.
 
 The toolbar never shows up in your captures or recordings.
 
 <p>
-<img src="docs/exemple-annotations.png" alt="An annotated dashboard: circled figure, highlighted line, arrow, text and rectangle" width="32%">
-<img src="docs/exemple-zone.png" alt="Selecting a zone to capture" width="32%">
-<img src="docs/exemple-capture.png" alt="The capture thumbnail in the corner of the screen" width="32%">
+<img src="docs/exemple-annotations.png" alt="An annotated dashboard: circled figure, highlighted line, arrow, text and rectangle" width="49%">
+<img src="docs/exemple-loupe.png" alt="The round magnifier enlarges the circled figure" width="49%">
+<img src="docs/exemple-zone.png" alt="Selecting a zone to capture" width="49%">
+<img src="docs/exemple-capture.png" alt="The capture thumbnail in the corner of the screen" width="49%">
 </p>
 
 <p align="center"><img src="docs/toolbar.png" width="634" alt="The full Screen Pen toolbar"></p>
 
-A 2.2 MB app, 8 Swift files, no dependencies. 19 automated tests.
+A 2.2 MB app, 9 Swift files, no dependencies. 25 automated tests.
 
 ## Shortcuts
 
@@ -43,10 +45,12 @@ A 2.2 MB app, 8 Swift files, no dependencies. 19 automated tests.
 | **⌃⌥S** | Capture |
 | **⌃⌥R** | Start or stop recording |
 | **⌃⌥C** | Clear everything |
+| **⌃⌥L** | Turn the magnifier on or off |
+| **⌃⌥ + scroll wheel** | Change the magnifier zoom |
 | **⌘Z** | Undo the last stroke (while drawing) |
-| **Esc** | Back to the mouse |
+| **Esc** | Back to the mouse, turn the magnifier off |
 
-⌘Z and Esc are only taken while you draw: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
+⌘Z is only taken while you draw, Esc while you draw or the magnifier is on: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
 
 ## Install
 

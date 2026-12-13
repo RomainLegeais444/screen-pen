@@ -72,7 +72,7 @@ final class ToolbarPanel: NSPanel {
     private var allViews: [NSView] = []
 
     /// Outils proposés comme favoris, dans l'ordre du bandeau.
-    static let favoriteChoices: [Tool] = [.cursor, .pen, .highlighter, .laser, .line, .arrow, .rect, .ellipse, .text, .capture]
+    static let favoriteChoices: [Tool] = [.cursor, .pen, .highlighter, .laser, .line, .arrow, .rect, .ellipse, .text, .magnifier, .capture]
     static let defaultCompactTools: [Tool] = [.cursor, .pen, .arrow, .rect, .capture]
 
     /// Outils qui restent visibles dans le bandeau réduit (choisis dans le menu, mémorisés).
@@ -152,13 +152,15 @@ final class ToolbarPanel: NSPanel {
         let clear = BarButton(symbol: "trash", tip: "Tout effacer (⌃⌥C)") { [weak self] in self?.onClear() }
         views += [colorButton, widthButton, undo, clear, separator()]
 
+        let magnifier = BarButton(symbol: "plus.magnifyingglass", tip: "Loupe : suit la souris, ⌃⌥ + molette pour zoomer (⌃⌥L)") { [weak self] in self?.toggleMagnifier() }
+        toolButtons[.magnifier] = magnifier
         let capture = BarButton(symbol: "camera.viewfinder", tip: "Capture : trace une zone, ou clique pour tout l'écran (⌃⌥S)") { [weak self] in self?.select(.capture) }
         toolButtons[.capture] = capture
         micButton = BarButton(symbol: "mic.slash.fill", tip: "Micro") { AppState.shared.micOn.toggle() }
         recordButton = BarButton(symbol: "record.circle", tip: "Enregistrer l'écran (⌃⌥R)") { [weak self] in self?.onRecord() }
         foldButton = BarButton(symbol: "chevron.left", tip: "") { [weak self] in self?.toggleCompact() }
         timerLabel = TimerLabel { [weak self] in self?.onRecord() }
-        views += [capture, micButton, recordButton, timerLabel, foldButton]
+        views += [magnifier, capture, micButton, recordButton, timerLabel, foldButton]
 
         allViews = views
         updateExtraViews()
@@ -224,6 +226,8 @@ final class ToolbarPanel: NSPanel {
         return box
     }
 
+    func toggleMagnifier() { state.magnifierOn.toggle() }
+
     /// Recliquer sur l'outil actif repasse en mode souris.
     private func select(_ tool: Tool) {
         state.tool = (state.tool == tool && tool != .cursor) ? (tool == .capture ? state.toolBeforeCapture : .cursor) : tool
@@ -265,7 +269,7 @@ final class ToolbarPanel: NSPanel {
     }
 
     private func refresh() {
-        for (tool, button) in toolButtons { button.isActive = state.tool == tool }
+        for (tool, button) in toolButtons { button.isActive = tool == .magnifier ? state.magnifierOn : state.tool == tool }
         colorButton.tint = state.color
         let widthIndex = (AppState.widths.firstIndex(of: state.width) ?? 0) + 1
         widthButton.toolTip = "Épaisseur : \(widthIndex) sur \(AppState.widths.count) (clique pour changer)"
