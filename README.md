@@ -1,80 +1,76 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Screen Pen icon"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Icône de Screen Pen"></p>
 
 <h1 align="center">Screen Pen</h1>
 
-<p align="center">Draw on your Mac screen without stopping what is running under it.<br>A small floating toolbar to annotate, capture and record, for demos, calls and tutorials.</p>
+<p align="center"><b>Draw on your Mac screen, without stopping what runs under it.</b><br>
+<a href="README.en.md">Read in English</a></p>
 
-<p align="center"><img src="docs/toolbar.png" width="634" alt="The Screen Pen toolbar"></p>
+Une appli Mac native, gratuite et open source : un petit bandeau flottant pour dessiner par-dessus n'importe quel écran, capturer une zone et filmer l'écran. L'appli en dessous garde la main, donc une vidéo, une visio ou une démo continue pendant que vous annotez.
 
-## What it does
+Construite entièrement avec Claude Code, par un entrepreneur qui ne code pas. Utilisée tous les jours pour mes démos et mes formations.
 
-- **Draw over anything**: pen, highlighter, line, arrow, rectangle, circle and text. Hold Shift for straight lines, squares and perfect circles.
-- **Temporary stroke**: a laser-like stroke that fades out by itself after two seconds.
-- **Nothing gets interrupted**: the app under the drawing keeps the focus, so a video, a call or a live demo keeps running while you draw.
-- **Undo instead of erase**: ⌘Z removes the last stroke, the trash clears everything.
-- **Capture**: drag a zone, or click once for the whole screen. A thumbnail shows up in the corner, the image is saved and copied to the clipboard.
-- **Record the screen**: with or without your microphone, Mac sound included, with a timer on the toolbar.
-- **Folded mode**: fold the toolbar down to your favorite tools, picked from the menu bar icon.
-- The toolbar never shows up in your captures or recordings.
+<p align="center"><img src="docs/demo.gif" width="100%" alt="Démonstration : stylo, flèche, surligneur, cadre, trait temporaire, texte, annulation et capture"></p>
 
-## Shortcuts
+<p align="center"><a href="docs/demo.mp4">Voir la démo en haute définition (40 secondes)</a></p>
 
-| Shortcut | Action |
+## Ce qu'elle fait
+
+1. **Dessiner par-dessus tout** : stylo, surligneur, ligne, flèche, cadre, cercle et texte. Maj donne une ligne bien droite, un carré, un rond parfait.
+2. **Montrer sans laisser de trace** : le trait temporaire s'efface tout seul au bout de deux secondes, comme un pointeur laser.
+3. **Ne rien interrompre** : le calque de dessin ne prend jamais le focus, la vidéo ou la démo en dessous continue.
+4. **Annuler plutôt que gommer** : ⌘Z retire le dernier tracé, la corbeille efface tout.
+5. **Capturer** : glissez sur une zone, ou un clic pour tout l'écran. Une vignette s'affiche dans le coin, l'image est enregistrée et copiée dans le presse-papiers.
+6. **Filmer l'écran** : avec ou sans micro, son du Mac compris, minuteur rouge dans le bandeau (un clic dessus arrête).
+7. **Bandeau réduit** : repliez-le sur vos outils favoris, choisis dans le menu de l'icône crayon.
+
+Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
+
+<p>
+<img src="docs/exemple-annotations.png" alt="Un tableau de bord annoté : chiffre entouré, ligne surlignée, flèche, texte et cadre" width="32%">
+<img src="docs/exemple-zone.png" alt="Sélection d'une zone à capturer" width="32%">
+<img src="docs/exemple-capture.png" alt="La vignette de la capture dans le coin de l'écran" width="32%">
+</p>
+
+<p align="center"><img src="docs/toolbar.png" width="634" alt="Le bandeau complet de Screen Pen"></p>
+
+Appli de 2,2 Mo, 8 fichiers Swift, aucune dépendance. 19 tests automatiques.
+
+## Raccourcis
+
+| Raccourci | Action |
 |---|---|
-| ⌃⌥D | Draw, or go back to the mouse |
-| ⌃⌥S | Capture |
-| ⌃⌥R | Start or stop recording |
-| ⌃⌥C | Clear all drawings |
-| ⌘Z | Undo the last stroke (while drawing) |
-| Esc | Back to the mouse |
+| **⌃⌥D** | Dessiner, ou revenir à la souris |
+| **⌃⌥S** | Capturer |
+| **⌃⌥R** | Lancer ou arrêter l'enregistrement |
+| **⌃⌥C** | Tout effacer |
+| **⌘Z** | Annuler le dernier tracé (en mode dessin) |
+| **Échap** | Revenir à la souris |
 
-⌘Z and Esc are only taken while you draw, so other apps keep them the rest of the time. Shortcuts work on AZERTY and QWERTY keyboards.
+⌘Z et Échap ne sont pris qu'en mode dessin : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
 
-## Install
+## Installer
 
-Requirements: macOS 15 or later, and Xcode 26 or later (for Swift 6 and the icon compiler).
+Prérequis : macOS 15 ou plus récent, et Xcode 26 ou plus récent (pour Swift 6 et le compilateur d'icône).
 
 ```bash
-git clone https://github.com/romainliberium/screen-pen.git
+git clone https://github.com/RomainLegeais444/screen-pen.git
 cd screen-pen
 ./build.sh
 open "/Applications/Screen Pen.app"
 ```
 
-`./build.sh` compiles the app, signs it and installs it in `/Applications`. Use `./build.sh --no-install` to only build it into `build/`.
+`./build.sh` compile l'appli, la signe et l'installe dans Applications. `./build.sh --no-install` la construit seulement dans `build/`.
 
-The first time you capture or record, macOS asks for the **Screen Recording** permission, and for the **Microphone** if it is on. There is no Dock icon: the pencil icon in the menu bar holds the settings (show or hide the toolbar, favorites, folders, launch at login, quit).
+Au premier usage, macOS demande l'autorisation **Enregistrement de l'écran**, et **Micro** si vous l'allumez. Pas d'icône dans le Dock : tout se règle depuis l'icône crayon de la barre des menus (afficher ou masquer le bandeau, favoris, dossiers, lancement à l'ouverture, quitter).
 
-### Keeping permissions between builds
+## Bon à savoir
 
-Without a signing certificate, the app is signed ad hoc and macOS asks for the Screen Recording permission again after each build. To avoid that, create a self-signed code signing certificate named `Screen Pen Local Signing` in Keychain Access (Certificate Assistant, then Create a Certificate, type Code Signing). `build.sh` uses it automatically when it exists.
+1. **Rien ne sort de votre Mac** : l'appli n'a aucun code réseau. Captures dans `~/Pictures/Screen Pen`, vidéos dans `~/Movies/Screen Pen`, rien d'autre n'est stocké.
+2. **Écrans sensibles** : la copie des captures dans le presse-papiers se coupe depuis le menu de l'icône crayon.
+3. **Aucune permission clavier** : les raccourcis sont enregistrés un par un, sans accès Accessibilité ni Surveillance de l'entrée. Rien n'enregistre vos frappes.
+4. **Garder les autorisations d'une version à l'autre** : sans certificat, l'appli est signée « ad hoc » et macOS redemande l'enregistrement de l'écran à chaque compilation. Créez une fois, dans Trousseaux d'accès, un certificat auto-signé de type « Signature de code » nommé `Screen Pen Local Signing` : `build.sh` l'utilise tout seul.
+5. **Comment elle a été construite** : Swift et AppKit purs, ScreenCaptureKit pour l'image et la vidéo, pas de projet Xcode. C'est la méthode que j'enseigne : [claude-code-entrepreneur-fr](https://github.com/RomainLegeais444/claude-code-entrepreneur-fr).
 
-## Privacy
+## Licence
 
-- No network code: Screen Pen never connects to the internet and sends nothing anywhere.
-- Captures go to `~/Pictures/Screen Pen`, recordings to `~/Movies/Screen Pen`. Nothing else is stored.
-- Copying captures to the clipboard can be turned off from the menu bar icon, for sensitive screens.
-- Global shortcuts are registered one by one: no Accessibility or Input Monitoring permission, no keyboard logging.
-- The app is signed with the hardened runtime, so other processes cannot inject code into it.
-
-## Build from source
-
-Plain Swift Package, AppKit only, no dependencies and no Xcode project. Screen capture and recording use ScreenCaptureKit.
-
-```bash
-swift test
-```
-
-| File | Role |
-|---|---|
-| `Sources/ScreenPen/Model.swift` | Tools, shapes, shared state |
-| `Sources/ScreenPen/CanvasView.swift` | Drawing, text, zone selection |
-| `Sources/ScreenPen/Toolbar.swift` | The toolbar, folded mode, timer |
-| `Sources/ScreenPen/Capture.swift` | Capture and recording |
-| `Sources/ScreenPen/Thumbnail.swift` | Capture thumbnail |
-| `Sources/ScreenPen/AppDelegate.swift` | Overlays, shortcuts, menu bar |
-| `Sources/ScreenPen/HotKeys.swift` | Global shortcuts |
-
-## License
-
-MIT, see [LICENSE](LICENSE). Made by Liberum Studio.
+MIT. Par Romain Legeais, [Liberum Studio](https://liberumstudio.fr).

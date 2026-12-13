@@ -1,0 +1,76 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="Screen Pen icon"></p>
+
+<h1 align="center">Screen Pen</h1>
+
+<p align="center"><b>Draw on your Mac screen, without stopping what runs under it.</b><br>
+<a href="README.md">Lire en français</a></p>
+
+A free and open source native Mac app: a small floating toolbar to draw over any screen, capture a zone and record the screen. The app underneath keeps the focus, so a video, a call or a demo keeps running while you annotate.
+
+Built entirely with Claude Code, by an entrepreneur who does not code. Used every day for my demos and training sessions.
+
+<p align="center"><img src="docs/demo.gif" width="100%" alt="Demo: pen, arrow, highlighter, rectangle, temporary stroke, text, undo and capture"></p>
+
+<p align="center"><a href="docs/demo.mp4">Watch the demo in high definition (40 seconds)</a></p>
+
+## What it does
+
+1. **Draw over anything**: pen, highlighter, line, arrow, rectangle, circle and text. Hold Shift for straight lines, squares and perfect circles.
+2. **Point without leaving marks**: the temporary stroke fades out by itself after two seconds, like a laser pointer.
+3. **Nothing gets interrupted**: the drawing layer never takes the focus, the video or demo underneath keeps running.
+4. **Undo instead of erase**: ⌘Z removes the last stroke, the trash clears everything.
+5. **Capture**: drag over a zone, or click once for the whole screen. A thumbnail shows up in the corner, the image is saved and copied to the clipboard.
+6. **Record the screen**: with or without the microphone, Mac sound included, with a red timer on the toolbar (click it to stop).
+7. **Folded toolbar**: fold it down to your favorite tools, picked from the pencil icon menu.
+
+The toolbar never shows up in your captures or recordings.
+
+<p>
+<img src="docs/exemple-annotations.png" alt="An annotated dashboard: circled figure, highlighted line, arrow, text and rectangle" width="32%">
+<img src="docs/exemple-zone.png" alt="Selecting a zone to capture" width="32%">
+<img src="docs/exemple-capture.png" alt="The capture thumbnail in the corner of the screen" width="32%">
+</p>
+
+<p align="center"><img src="docs/toolbar.png" width="634" alt="The full Screen Pen toolbar"></p>
+
+A 2.2 MB app, 8 Swift files, no dependencies. 19 automated tests.
+
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| **⌃⌥D** | Draw, or go back to the mouse |
+| **⌃⌥S** | Capture |
+| **⌃⌥R** | Start or stop recording |
+| **⌃⌥C** | Clear everything |
+| **⌘Z** | Undo the last stroke (while drawing) |
+| **Esc** | Back to the mouse |
+
+⌘Z and Esc are only taken while you draw: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
+
+## Install
+
+Requirements: macOS 15 or later, and Xcode 26 or later (for Swift 6 and the icon compiler).
+
+```bash
+git clone https://github.com/RomainLegeais444/screen-pen.git
+cd screen-pen
+./build.sh
+open "/Applications/Screen Pen.app"
+```
+
+`./build.sh` compiles the app, signs it and installs it in Applications. `./build.sh --no-install` only builds it into `build/`.
+
+On first use, macOS asks for the **Screen Recording** permission, and for the **Microphone** if you turn it on. There is no Dock icon: everything is set from the pencil icon in the menu bar (show or hide the toolbar, favorites, folders, launch at login, quit).
+
+## Good to know
+
+1. **Nothing leaves your Mac**: the app has no network code. Captures go to `~/Pictures/Screen Pen`, recordings to `~/Movies/Screen Pen`, nothing else is stored.
+2. **Sensitive screens**: copying captures to the clipboard can be turned off from the pencil icon menu.
+3. **No keyboard permission**: shortcuts are registered one by one, with no Accessibility or Input Monitoring access. Nothing logs your keystrokes.
+4. **Keep permissions between builds**: without a certificate, the app is signed ad hoc and macOS asks for Screen Recording again after each build. Create once, in Keychain Access, a self-signed "Code Signing" certificate named `Screen Pen Local Signing`: `build.sh` picks it up by itself.
+5. **How it was built**: plain Swift and AppKit, ScreenCaptureKit for images and video, no Xcode project. This is the method I teach (in French): [claude-code-entrepreneur-fr](https://github.com/RomainLegeais444/claude-code-entrepreneur-fr).
+
+## License
+
+MIT. By Romain Legeais, [Liberum Studio](https://liberumstudio.fr).
