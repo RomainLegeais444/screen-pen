@@ -20,7 +20,7 @@ Construite entièrement avec Claude Code, par un entrepreneur qui ne code pas. U
 3. **Ne rien interrompre** : le calque de dessin ne prend jamais le focus, la vidéo ou la démo en dessous continue.
 4. **Annuler plutôt que gommer** : ⌘Z retire le dernier tracé, la corbeille efface tout.
 5. **Capturer** : glissez sur une zone, ou un clic pour tout l'écran. Une vignette s'affiche dans le coin, l'image est enregistrée et copiée dans le presse-papiers.
-6. **Filmer l'écran** : avec ou sans micro, son du Mac compris, minuteur rouge dans le bandeau (un clic dessus arrête).
+6. **Filmer l'écran avec le son** : le son du Mac est toujours enregistré, votre voix aussi si le micro est allumé. Vous dessinez pendant que ça filme, le minuteur rouge du bandeau arrête d'un clic, la vidéo part dans `~/Movies/Screen Pen`.
 7. **Grossir un détail** : la loupe suit la souris et agrandit ce qui est dessous, dessins compris (×1,5 à ×4, ⌃⌥ + molette). Elle apparaît dans les vidéos, pas dans les captures.
 8. **Bandeau réduit** : repliez-le sur vos outils favoris, choisis dans le menu de l'icône crayon.
 
@@ -29,7 +29,7 @@ Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
 <p>
 <img src="docs/exemple-annotations.png" alt="Un tableau de bord annoté : chiffre entouré, ligne surlignée, flèche, texte et cadre" width="49%">
 <img src="docs/exemple-loupe.png" alt="La loupe ronde grossit le chiffre entouré" width="49%">
-<img src="docs/exemple-zone.png" alt="Sélection d'une zone à capturer" width="49%">
+<img src="docs/exemple-enregistrement.png" alt="Enregistrement en cours : minuteur rouge dans le bandeau pendant qu'on entoure un chiffre" width="49%">
 <img src="docs/exemple-capture.png" alt="La vignette de la capture dans le coin de l'écran" width="49%">
 </p>
 
