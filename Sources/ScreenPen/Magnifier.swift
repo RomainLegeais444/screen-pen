@@ -5,6 +5,20 @@ import ScreenCaptureKit
 enum Lens {
     static let diameter: CGFloat = 240
 
+    /// Centre du rond : en haut à droite du curseur, pour qu'il ne cache rien.
+    /// Près d'un bord, il passe de l'autre côté ; il reste toujours dans l'écran.
+    static func center(cursor: CGPoint, screen: CGRect, diameter: CGFloat) -> CGPoint {
+        let radius = diameter / 2
+        let offset = radius * 0.92
+        var x = cursor.x + offset
+        var y = cursor.y + offset
+        if x + radius > screen.maxX { x = cursor.x - offset }
+        if y + radius > screen.maxY { y = cursor.y - offset }
+        x = max(screen.minX + radius, min(screen.maxX - radius, x))
+        y = max(screen.minY + radius, min(screen.maxY - radius, y))
+        return CGPoint(x: x, y: y)
+    }
+
     /// Zone de l'écran montrée dans la lentille : centrée sur le curseur, gardée dans l'écran.
     static func sourceRect(cursor: CGPoint, screen: CGSize, diameter: CGFloat, zoom: CGFloat) -> CGRect {
         let side = min(diameter / max(zoom, 1), screen.width, screen.height)
@@ -138,7 +152,8 @@ final class MagnifierController: NSObject, SCStreamOutput, SCStreamDelegate {
         guard let screen = NSScreen.screens.first(where: { NSMouseInRect(mouse, $0.frame, false) }) ?? NSScreen.main else { return }
         if screen != streamScreen { startStream(on: screen) }
         let size = Lens.diameter
-        panel.setFrame(NSRect(x: mouse.x - size / 2, y: mouse.y - size / 2, width: size, height: size), display: false)
+        let center = Lens.center(cursor: mouse, screen: screen.frame, diameter: size)
+        panel.setFrame(NSRect(x: center.x - size / 2, y: center.y - size / 2, width: size, height: size), display: false)
         let local = CGPoint(x: mouse.x - screen.frame.minX, y: mouse.y - screen.frame.minY)
         let source = Lens.sourceRect(cursor: local, screen: screen.frame.size, diameter: size, zoom: state.magnifierZoom)
         imageLayer.contentsRect = Lens.contentsRect(source: source, screen: screen.frame.size)

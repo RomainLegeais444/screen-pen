@@ -21,7 +21,7 @@ Built entirely with Claude Code, by an entrepreneur who does not code. Used ever
 4. **Undo instead of erase**: ⌘Z removes the last stroke, the trash clears everything.
 5. **Capture**: drag over a zone, or click once for the whole screen. A thumbnail shows up in the corner, the image is saved and copied to the clipboard.
 6. **Record the screen with sound**: Mac audio is always recorded, your voice too when the microphone is on. Draw while it records, click the red timer on the toolbar to stop, the video lands in `~/Movies/Screen Pen`.
-7. **Zoom in on a detail**: the magnifier follows the mouse and enlarges what is under it, drawings included (×1.5 to ×4, ⌃⌥ + scroll wheel). It shows in recordings, not in captures.
+7. **Zoom in on a detail**: the magnifier follows the mouse, set beside it so the pointer hides nothing, and enlarges what is under it, drawings included (×1.5 to ×4, ⌃⌥ + scroll wheel). It shows in recordings, not in captures.
 8. **Folded toolbar**: fold it down to your favorite tools, picked from the pencil icon menu.
 
 The toolbar never shows up in your captures or recordings.
@@ -35,7 +35,7 @@ The toolbar never shows up in your captures or recordings.
 
 <p align="center"><img src="docs/toolbar.png" width="634" alt="The full Screen Pen toolbar"></p>
 
-A 2.2 MB app, 9 Swift files, no dependencies. 25 automated tests.
+A 2.2 MB app, 9 Swift files, no dependencies. 28 automated tests.
 
 ## Shortcuts
 
