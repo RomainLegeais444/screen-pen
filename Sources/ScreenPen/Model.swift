@@ -124,6 +124,14 @@ final class AppState {
         tool = .cursor
     }
 
+    /// ⌘Z n'est pris aux autres applis qu'en mode dessin ou loupe allumée.
+    var needsUndoKey: Bool { tool != .cursor || magnifierOn }
+
+    /// ⌘Z : éteint d'abord la loupe, sinon annule le dernier tracé.
+    func commandZ() {
+        if magnifierOn { magnifierOn = false } else { undo() }
+    }
+
     /// Zoom suivant ou précédent, sans sortir des niveaux prévus.
     func stepMagnifierZoom(up: Bool) {
         let zooms = AppState.magnifierZooms

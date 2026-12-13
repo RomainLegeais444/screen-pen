@@ -81,7 +81,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let passThrough = state.tool == .cursor
         for panel in overlays { panel.ignoresMouseEvents = passThrough }
         canvases.forEach { $0.commitText() }
-        // Échap n'est pris que s'il a quelque chose à éteindre (dessin ou loupe), ⌘Z qu'en mode dessin.
+        // Échap n'est pris que s'il a quelque chose à éteindre (dessin ou loupe).
         if state.needsEscape {
             HotKeys.shared.register(id: Key.escape.rawValue, key: kVK_Escape, modifiers: 0) { [weak self] in
                 self?.state.escape()
@@ -89,13 +89,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else {
             HotKeys.shared.unregister(id: Key.escape.rawValue)
         }
-        if passThrough {
-            HotKeys.shared.unregister(id: Key.undo.rawValue)
-        } else {
+        // ⌘Z n'est pris qu'en mode dessin ou loupe allumée : il éteint la loupe, sinon il annule.
+        if state.needsUndoKey {
             let z = HotKeys.keyCode(for: "z", fallback: kVK_ANSI_Z)
             HotKeys.shared.register(id: Key.undo.rawValue, key: z, modifiers: cmdKey) { [weak self] in
-                self?.state.undo()
+                self?.state.commandZ()
             }
+        } else {
+            HotKeys.shared.unregister(id: Key.undo.rawValue)
         }
     }
 

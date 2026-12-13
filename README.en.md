@@ -47,10 +47,10 @@ A 2.2 MB app, 9 Swift files, no dependencies. 25 automated tests.
 | **⌃⌥C** | Clear everything |
 | **⌃⌥L** | Turn the magnifier on or off |
 | **⌃⌥ + scroll wheel** | Change the magnifier zoom |
-| **⌘Z** | Undo the last stroke (while drawing) |
+| **⌘Z** | Turn the magnifier off, otherwise undo the last stroke |
 | **Esc** | Back to the mouse, turn the magnifier off |
 
-⌘Z is only taken while you draw, Esc while you draw or the magnifier is on: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
+⌘Z and Esc are only taken while you draw or the magnifier is on: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
 
 ## Install
 

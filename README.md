@@ -47,10 +47,10 @@ Appli de 2,2 Mo, 9 fichiers Swift, aucune dépendance. 25 tests automatiques.
 | **⌃⌥C** | Tout effacer |
 | **⌃⌥L** | Allumer ou éteindre la loupe |
 | **⌃⌥ + molette** | Changer le zoom de la loupe |
-| **⌘Z** | Annuler le dernier tracé (en mode dessin) |
+| **⌘Z** | Éteindre la loupe, sinon annuler le dernier tracé |
 | **Échap** | Revenir à la souris, éteindre la loupe |
 
-⌘Z n'est pris qu'en mode dessin, Échap qu'en mode dessin ou loupe allumée : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
+⌘Z et Échap ne sont pris qu'en mode dessin ou loupe allumée : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
 
 ## Installer
 
