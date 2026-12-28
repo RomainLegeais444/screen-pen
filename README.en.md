@@ -77,4 +77,4 @@ On first use, macOS asks for the **Screen Recording** permission, and for the **
 
 ## License
 
-MIT. By Romain Legeais, [Liberum Studio](https://liberumstudio.fr).
+MIT. By Romain Legeais, Liberum Studio.
