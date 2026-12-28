@@ -16,13 +16,17 @@ Built entirely with Claude Code, by an entrepreneur who does not code. Used ever
 ## What it does
 
 1. **Draw over anything**: pen, highlighter, line, arrow, rectangle, circle and text. Hold Shift for straight lines, squares and perfect circles.
-2. **Point without leaving marks**: the temporary stroke fades out by itself after two seconds, like a laser pointer.
+2. **Point without leaving marks**: the temporary stroke fades out by itself, after two seconds by default (adjustable, see 12), like a laser pointer.
 3. **Nothing gets interrupted**: the drawing layer never takes the focus, the video or demo underneath keeps running.
 4. **Undo instead of erase**: ⌘Z removes the last stroke, the trash clears everything.
 5. **Capture**: drag over a zone, or click once for the whole screen. A thumbnail shows up in the corner, the image is saved and copied to the clipboard.
 6. **Record the screen with sound**: Mac audio is always recorded, your voice too when the microphone is on. Draw while it records, click the red timer on the toolbar to stop, the video lands in `~/Movies/Screen Pen`.
 7. **Zoom in on a detail**: the magnifier follows the mouse, set beside it so the pointer hides nothing, and enlarges what is under it, drawings included (×1.5 to ×4, ⌃⌥ + scroll wheel). It shows in recordings, not in captures.
 8. **Folded toolbar**: fold it down to your favorite tools, picked from the pencil icon menu.
+9. **Show the pointer**: a coloured ring surrounds the mouse, to find it at a glance (⌃⌥H).
+10. **Spotlight**: the screen darkens, except a circle around the mouse (⌃⌥P).
+11. **Whiteboard**: a white background to draw or explain on a blank page (⌃⌥B). It turns off when you go back to the mouse, so clicks reach the apps underneath.
+12. **Ink duration**: the laser stroke fades after 1, 2, 4 or 8 seconds, set in the pencil icon menu.
 
 The toolbar never shows up in your captures or recordings.
 
@@ -35,7 +39,7 @@ The toolbar never shows up in your captures or recordings.
 
 <p align="center"><img src="docs/toolbar.png" width="634" alt="The full Screen Pen toolbar"></p>
 
-A 2.2 MB app, 9 Swift files, no dependencies. 28 automated tests.
+A 2 MB app, 9 Swift files, no dependencies. 34 automated tests.
 
 ## Shortcuts
 

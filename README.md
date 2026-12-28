@@ -16,13 +16,17 @@ Construite entièrement avec Claude Code, par un entrepreneur qui ne code pas. U
 ## Ce qu'elle fait
 
 1. **Dessiner par-dessus tout** : stylo, surligneur, ligne, flèche, cadre, cercle et texte. Maj donne une ligne bien droite, un carré, un rond parfait.
-2. **Montrer sans laisser de trace** : le trait temporaire s'efface tout seul au bout de deux secondes, comme un pointeur laser.
+2. **Montrer sans laisser de trace** : le trait temporaire s'efface tout seul, au bout de deux secondes par défaut (durée réglable, voir 12), comme un pointeur laser.
 3. **Ne rien interrompre** : le calque de dessin ne prend jamais le focus, la vidéo ou la démo en dessous continue.
 4. **Annuler plutôt que gommer** : ⌘Z retire le dernier tracé, la corbeille efface tout.
 5. **Capturer** : glissez sur une zone, ou un clic pour tout l'écran. Une vignette s'affiche dans le coin, l'image est enregistrée et copiée dans le presse-papiers.
 6. **Filmer l'écran avec le son** : le son du Mac est toujours enregistré, votre voix aussi si le micro est allumé. Vous dessinez pendant que ça filme, le minuteur rouge du bandeau arrête d'un clic, la vidéo part dans `~/Movies/Screen Pen`.
 7. **Grossir un détail** : la loupe suit la souris, posée à côté pour que la flèche ne cache rien, et agrandit ce qui est dessous, dessins compris (×1,5 à ×4, ⌃⌥ + molette). Elle apparaît dans les vidéos, pas dans les captures.
 8. **Bandeau réduit** : repliez-le sur vos outils favoris, choisis dans le menu de l'icône crayon.
+9. **Montrer le curseur** : un anneau coloré entoure la souris, pour la retrouver d'un coup d'œil (⌃⌥H).
+10. **Spotlight** : l'écran s'assombrit, sauf un cercle autour de la souris (⌃⌥P).
+11. **Tableau blanc** : un fond blanc pour dessiner ou expliquer sur une page vide (⌃⌥B). Il s'éteint en repassant à la souris, pour que les clics passent aux applis dessous.
+12. **Durée de l'encre** : le trait laser s'efface en 1, 2, 4 ou 8 secondes, réglable dans le menu de l'icône crayon.
 
 Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
 
@@ -35,7 +39,7 @@ Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
 
 <p align="center"><img src="docs/toolbar.png" width="634" alt="Le bandeau complet de Screen Pen"></p>
 
-Appli de 2,2 Mo, 9 fichiers Swift, aucune dépendance. 28 tests automatiques.
+Appli de 2 Mo, 9 fichiers Swift, aucune dépendance. 34 tests automatiques.
 
 ## Raccourcis
 
