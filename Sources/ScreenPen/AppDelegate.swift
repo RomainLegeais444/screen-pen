@@ -15,7 +15,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem!
     private let magnifier = MagnifierController()
 
-    private enum Key: UInt32 { case draw = 1, undo, clear, capture, record, escape, magnifier }
+    private enum Key: UInt32 { case draw = 1, undo, clear, capture, record, escape, magnifier, halo, spotlight, board }
+
+    private var pointerTimer: Timer?
+    private var lastMouse = NSPoint(x: -1, y: -1)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         toolbar = ToolbarPanel()
@@ -39,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         rebuildOverlays()
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged),
                                                name: NSApplication.didChangeScreenParametersNotification, object: nil)
-        state.onChange { [weak self] in self?.applyTool(); self?.magnifier.sync() }
+        state.onChange { [weak self] in self?.applyTool(); self?.magnifier.sync(); self?.syncPointer() }
         setUpStatusItem()
         setUpHotKeys()
     }
@@ -76,6 +79,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private var canvases: [CanvasView] { overlays.compactMap { $0.contentView as? CanvasView } }
+
+    /// Halo et spotlight suivent la souris : on redessine les calques seulement quand elle bouge.
+    private func syncPointer() {
+        if state.haloOn || state.spotlightOn {
+            if pointerTimer == nil {
+                let timer = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.pointerTick() }
+                }
+                RunLoop.main.add(timer, forMode: .common)
+                pointerTimer = timer
+            }
+        } else {
+            pointerTimer?.invalidate()
+            pointerTimer = nil
+        }
+        canvases.forEach { $0.needsDisplay = true }
+    }
+
+    private func pointerTick() {
+        let mouse = NSEvent.mouseLocation
+        guard mouse != lastMouse else { return }
+        lastMouse = mouse
+        canvases.forEach { $0.needsDisplay = true }
+    }
 
     private func applyTool() {
         let passThrough = state.tool == .cursor
@@ -135,6 +162,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         keys.register(id: Key.capture.rawValue, key: kVK_ANSI_S, modifiers: mods) { [weak self] in self?.state.tool = .capture }
         keys.register(id: Key.record.rawValue, key: kVK_ANSI_R, modifiers: mods) { [weak self] in self?.toggleRecording() }
         keys.register(id: Key.magnifier.rawValue, key: kVK_ANSI_L, modifiers: mods) { [weak self] in self?.state.magnifierOn.toggle() }
+        keys.register(id: Key.halo.rawValue, key: kVK_ANSI_H, modifiers: mods) { [weak self] in self?.state.haloOn.toggle() }
+        keys.register(id: Key.spotlight.rawValue, key: kVK_ANSI_P, modifiers: mods) { [weak self] in self?.state.spotlightOn.toggle() }
+        keys.register(id: Key.board.rawValue, key: kVK_ANSI_B, modifiers: mods) { [weak self] in self?.state.toggleBoard() }
     }
 
     // MARK: Menu de la barre des menus
@@ -170,6 +200,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let zoomItem = NSMenuItem(title: "Zoom de la loupe", action: nil, keyEquivalent: "")
         zoomItem.submenu = zooms
         menu.addItem(zoomItem)
+        let fades = NSMenu()
+        for delay in AppState.fadeDelays {
+            let item = add(fades, "\(Int(delay)) s", #selector(pickFade(_:)))
+            item.representedObject = delay
+            item.state = delay == state.fadeDelay ? .on : .off
+        }
+        let fadeItem = NSMenuItem(title: "Durée de l'encre qui s'efface", action: nil, keyEquivalent: "")
+        fadeItem.submenu = fades
+        menu.addItem(fadeItem)
         menu.addItem(.separator())
         add(menu, "Ouvrir le dossier des captures", #selector(openCaptures))
         add(menu, "Ouvrir le dossier des vidéos", #selector(openVideos))
@@ -211,12 +250,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         state.magnifierZoom = CGFloat(zoom)
     }
 
+    @objc private func pickFade(_ sender: NSMenuItem) {
+        guard let delay = sender.representedObject as? Double else { return }
+        state.fadeDelay = delay
+    }
+
     private static func toolName(_ tool: Tool) -> String {
         switch tool {
         case .cursor: return "Souris"
         case .pen: return "Stylo"
         case .highlighter: return "Surligneur"
-        case .laser: return "Trait temporaire"
+        case .laser: return "Encre qui s'efface"
         case .line: return "Ligne"
         case .arrow: return "Flèche"
         case .rect: return "Cadre"

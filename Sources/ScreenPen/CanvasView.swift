@@ -3,15 +3,16 @@ import AppKit
 /// Calque transparent posé sur un écran : reçoit la souris en mode dessin.
 final class CanvasView: NSView, NSTextFieldDelegate {
     private let state = AppState.shared
-    private var shapes: [Shape] = []
+    private(set) var shapes: [Shape] = []
     private var current: Shape?
     private var selection: CGRect?
     private var selectionStart: CGPoint?
     private var editor: NSTextField?
     private var fadeTimer: Timer?
 
-    private static let fadeDelay: TimeInterval = 2.0
     private static let fadeDuration: TimeInterval = 0.6
+    private static let spotlightRadius: CGFloat = 90
+    private static let haloRadius: CGFloat = 26
 
     override var acceptsFirstResponder: Bool { true }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -89,7 +90,7 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         guard var shape = current else { return }
         current = nil
         if state.tool == .laser {
-            shape.expiresAt = Date().addingTimeInterval(Self.fadeDelay + Self.fadeDuration)
+            shape.expiresAt = Date().addingTimeInterval(state.fadeDelay + Self.fadeDuration)
             startFading()
         } else {
             state.history.append(self)
@@ -189,9 +190,40 @@ final class CanvasView: NSView, NSTextFieldDelegate {
 
     // MARK: Rendu
 
+    /// Position de la souris dans ce calque, ou nil si elle est sur un autre écran.
+    private func pointerInView() -> CGPoint? {
+        guard let window else { return nil }
+        let p = convert(window.convertPoint(fromScreen: NSEvent.mouseLocation), from: nil)
+        return bounds.contains(p) ? p : nil
+    }
+
     override func draw(_ dirtyRect: NSRect) {
+        // Tableau blanc : fond uni sous tout le reste, pour que le dessin ressorte.
+        if state.boardOn {
+            NSColor.white.setFill()
+            bounds.fill()
+        }
+        // Spotlight : sous les tracés, pour qu'ils restent vifs dans la zone éclairée.
+        if state.spotlightOn, let p = pointerInView() {
+            let r = Self.spotlightRadius
+            let hole = NSBezierPath(rect: bounds)
+            hole.appendOval(in: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r))
+            hole.windingRule = .evenOdd
+            NSColor.black.withAlphaComponent(0.55).setFill()
+            hole.fill()
+        }
         for shape in shapes { render(shape) }
         if let current { render(current) }
+        // Mise en évidence du curseur : au-dessus de tout, pour se voir même sur une capture en cours.
+        if state.haloOn, let p = pointerInView() {
+            let r = Self.haloRadius
+            let ring = NSBezierPath(ovalIn: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r))
+            state.color.withAlphaComponent(0.22).setFill()
+            ring.fill()
+            ring.lineWidth = 4
+            state.color.setStroke()
+            ring.stroke()
+        }
         if let selection, selection.width > 1, selection.height > 1 {
             let path = NSBezierPath(rect: selection.insetBy(dx: 0.5, dy: 0.5))
             NSColor.black.withAlphaComponent(0.5).setStroke()

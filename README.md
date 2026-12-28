@@ -46,6 +46,9 @@ Appli de 2,2 Mo, 9 fichiers Swift, aucune dépendance. 28 tests automatiques.
 | **⌃⌥R** | Lancer ou arrêter l'enregistrement |
 | **⌃⌥C** | Tout effacer |
 | **⌃⌥L** | Allumer ou éteindre la loupe |
+| **⌃⌥H** | Allumer ou éteindre l'anneau autour du curseur |
+| **⌃⌥P** | Allumer ou éteindre le spotlight (écran assombri sauf autour de la souris) |
+| **⌃⌥B** | Allumer ou éteindre le tableau blanc (Échap pour sortir) |
 | **⌃⌥ + molette** | Changer le zoom de la loupe |
 | **⌘Z** | Éteindre la loupe, sinon annuler le dernier tracé |
 | **Échap** | Revenir à la souris, éteindre la loupe |

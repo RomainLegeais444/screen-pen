@@ -61,6 +61,13 @@ final class ToolbarPanel: NSPanel {
     private var widthButton: BarButton!
     private var micButton: BarButton!
     private var recordButton: BarButton!
+    private var haloButton: BarButton!
+    /// Bouton et son nom dessous (style C), par outil, pour les masquer en mode réduit.
+    private var wrappers: [Tool: NSView] = [:]
+    /// Noms sous les boutons : cachés en mode réduit, pour garder un bandeau d'icônes.
+    private var nameLabels: [NSView] = []
+    private var spotlightButton: BarButton!
+    private var boardButton: BarButton!
     private var foldButton: BarButton!
     private(set) var timerLabel: TimerLabel!
     private var ticker: Timer?
@@ -96,7 +103,7 @@ final class ToolbarPanel: NSPanel {
 
     private func updateExtraViews() {
         extraViews.forEach { $0.isHidden = false }
-        let keep = Set(Self.compactTools.compactMap { toolButtons[$0] }.map(ObjectIdentifier.init))
+        let keep = Set(Self.compactTools.compactMap { wrappers[$0] }.map(ObjectIdentifier.init))
         // Le minuteur reste visible même bandeau réduit : il sert aussi à arrêter l'enregistrement.
         extraViews = allViews.filter { !($0 is GripView) && $0 !== foldButton && $0 !== timerLabel && !keep.contains(ObjectIdentifier($0)) }
     }
@@ -130,7 +137,7 @@ final class ToolbarPanel: NSPanel {
             (.cursor, "cursorarrow", "Souris : l'écran réagit normalement (Échap)"),
             (.pen, "pencil.tip", "Stylo (⌃⌥D)"),
             (.highlighter, "highlighter", "Surligneur"),
-            (.laser, "wand.and.stars", "Trait temporaire : s'efface seul après 2 secondes"),
+            (.laser, "wand.and.stars", "Encre qui s'efface : le trait disparaît seul (durée dans le menu de la barre)"),
             (.line, "line.diagonal", "Ligne, pour souligner (Maj : bien droite)"),
             (.arrow, "arrow.up.right", "Flèche"),
             (.rect, "rectangle", "Cadre (Maj : carré)"),
@@ -142,7 +149,9 @@ final class ToolbarPanel: NSPanel {
         for (tool, symbol, tip) in tools {
             let button = BarButton(symbol: symbol, tip: tip) { [weak self] in self?.select(tool) }
             toolButtons[tool] = button
-            views.append(button)
+            let wrapper = labeled(button, Self.toolLabel(tool))
+            wrappers[tool] = wrapper
+            views.append(wrapper)
         }
         views.append(separator())
 
@@ -154,13 +163,23 @@ final class ToolbarPanel: NSPanel {
 
         let magnifier = BarButton(symbol: "plus.magnifyingglass", tip: "Loupe : suit la souris, ⌃⌥ + molette pour zoomer (⌃⌥L)") { [weak self] in self?.toggleMagnifier() }
         toolButtons[.magnifier] = magnifier
+        let magnifierWrap = labeled(magnifier, Self.toolLabel(.magnifier))
+        wrappers[.magnifier] = magnifierWrap
+        haloButton = BarButton(symbol: "circle.dashed", tip: "Curseur en évidence : anneau autour de la souris (⌃⌥H)") { AppState.shared.haloOn.toggle() }
+        spotlightButton = BarButton(symbol: "flashlight.on.fill", tip: "Spotlight : assombrit l'écran sauf autour de la souris (⌃⌥P)") { AppState.shared.spotlightOn.toggle() }
+        boardButton = BarButton(symbol: "rectangle.fill", tip: "Tableau blanc : écran blanc pour écrire (⌃⌥B, Échap pour sortir)") { AppState.shared.toggleBoard() }
         let capture = BarButton(symbol: "camera.viewfinder", tip: "Capture : trace une zone, ou clique pour tout l'écran (⌃⌥S)") { [weak self] in self?.select(.capture) }
         toolButtons[.capture] = capture
+        let captureWrap = labeled(capture, Self.toolLabel(.capture))
+        wrappers[.capture] = captureWrap
         micButton = BarButton(symbol: "mic.slash.fill", tip: "Micro") { AppState.shared.micOn.toggle() }
         recordButton = BarButton(symbol: "record.circle", tip: "Enregistrer l'écran (⌃⌥R)") { [weak self] in self?.onRecord() }
         foldButton = BarButton(symbol: "chevron.left", tip: "") { [weak self] in self?.toggleCompact() }
         timerLabel = TimerLabel { [weak self] in self?.onRecord() }
-        views += [magnifier, capture, micButton, recordButton, timerLabel, foldButton]
+        let haloWrap = labeled(haloButton, "Curseur")
+        let spotWrap = labeled(spotlightButton, "Spotlight")
+        let boardWrap = labeled(boardButton, "Tableau")
+        views += [magnifierWrap, haloWrap, spotWrap, boardWrap, captureWrap, micButton, recordButton, timerLabel, foldButton]
 
         allViews = views
         updateExtraViews()
@@ -197,6 +216,7 @@ final class ToolbarPanel: NSPanel {
     /// Masque ou montre les boutons secondaires, puis ajuste la largeur en gardant le coin haut gauche en place.
     func applyCompact() {
         extraViews.forEach { $0.isHidden = isCompact }
+        nameLabels.forEach { $0.isHidden = isCompact }
         foldButton.setSymbol(isCompact ? "chevron.right" : "chevron.left")
         foldButton.toolTip = isCompact ? "Ouvrir tous les outils" : "Réduire le bandeau"
         foldButton.tint = NSColor.white.withAlphaComponent(0.6)
@@ -213,6 +233,37 @@ final class ToolbarPanel: NSPanel {
         if isCompact, state.tool != .cursor, !Self.compactTools.contains(state.tool) {
             state.tool = .cursor
         }
+    }
+
+    /// Nom de l'outil affiché sous son bouton (style C : le nom reste lisible sans survol).
+    static func toolLabel(_ tool: Tool) -> String {
+        switch tool {
+        case .cursor: return "Souris"
+        case .pen: return "Stylo"
+        case .highlighter: return "Surligneur"
+        case .laser: return "Encre"
+        case .line: return "Ligne"
+        case .arrow: return "Flèche"
+        case .rect: return "Cadre"
+        case .ellipse: return "Cercle"
+        case .text: return "Texte"
+        case .magnifier: return "Loupe"
+        case .capture: return "Capture"
+        }
+    }
+
+    /// Bouton posé au-dessus de son nom : une seule vue pour le bandeau et son mode réduit.
+    private func labeled(_ button: BarButton, _ name: String) -> NSView {
+        let label = NSTextField(labelWithString: name)
+        label.font = .systemFont(ofSize: 11, weight: .medium)
+        label.textColor = NSColor.white.withAlphaComponent(0.75)
+        label.alignment = .center
+        nameLabels.append(label)
+        let stack = NSStackView(views: [button, label])
+        stack.orientation = .vertical
+        stack.alignment = .centerX
+        stack.spacing = 1
+        return stack
     }
 
     private func separator() -> NSView {
@@ -270,6 +321,9 @@ final class ToolbarPanel: NSPanel {
 
     private func refresh() {
         for (tool, button) in toolButtons { button.isActive = tool == .magnifier ? state.magnifierOn : state.tool == tool }
+        haloButton.isActive = state.haloOn
+        spotlightButton.isActive = state.spotlightOn
+        boardButton.isActive = state.boardOn
         colorButton.tint = state.color
         let widthIndex = (AppState.widths.firstIndex(of: state.width) ?? 0) + 1
         widthButton.toolTip = "Épaisseur : \(widthIndex) sur \(AppState.widths.count) (clique pour changer)"

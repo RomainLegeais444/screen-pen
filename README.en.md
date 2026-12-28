@@ -46,6 +46,9 @@ A 2.2 MB app, 9 Swift files, no dependencies. 28 automated tests.
 | **⌃⌥R** | Start or stop recording |
 | **⌃⌥C** | Clear everything |
 | **⌃⌥L** | Turn the magnifier on or off |
+| **⌃⌥H** | Turn the cursor ring on or off |
+| **⌃⌥P** | Turn the spotlight on or off (screen dimmed except around the mouse) |
+| **⌃⌥B** | Turn the whiteboard on or off (Esc to leave) |
 | **⌃⌥ + scroll wheel** | Change the magnifier zoom |
 | **⌘Z** | Turn the magnifier off, otherwise undo the last stroke |
 | **Esc** | Back to the mouse, turn the magnifier off |

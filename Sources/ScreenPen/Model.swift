@@ -90,6 +90,8 @@ final class AppState {
             guard tool != oldValue else { return }
             if tool == .capture { toolBeforeCapture = oldValue }
             if tool != .cursor, tool != .capture { lastDrawTool = tool }
+            // Mode souris : le tableau blanc (opaque) s'éteint, sinon les clics passeraient à l'aveugle aux applis cachées.
+            if tool == .cursor { boardOn = false }
             notify()
         }
     }
@@ -115,12 +117,35 @@ final class AppState {
         didSet { UserDefaults.standard.set(Double(magnifierZoom), forKey: "magnifierZoom"); notify() }
     }
 
-    /// Échap n'est pris aux autres applis que s'il a quelque chose à éteindre.
-    var needsEscape: Bool { tool != .cursor || magnifierOn }
+    /// Mise en évidence du curseur : anneau autour de la souris, sur tous les écrans.
+    var haloOn = false { didSet { if haloOn != oldValue { notify() } } }
+    /// Spotlight : l'écran du curseur s'assombrit, sauf un cercle autour de la souris.
+    var spotlightOn = false { didSet { if spotlightOn != oldValue { notify() } } }
+    /// Tableau blanc : fond blanc uni sur tous les écrans, le dessin reste par-dessus.
+    var boardOn = false { didSet { if boardOn != oldValue { notify() } } }
 
-    /// Échap : éteint la loupe et repasse en mode souris.
+    /// Allume ou éteint le tableau blanc ; allumé, il passe en mode dessin pour qu'on puisse écrire dessus.
+    func toggleBoard() {
+        boardOn.toggle()
+        if boardOn, tool == .cursor { tool = lastDrawTool }
+    }
+
+    /// Durées de l'encre qui s'efface (secondes), réglables dans le menu de la barre des menus.
+    static let fadeDelays: [TimeInterval] = [1, 2, 4, 8]
+    var fadeDelay: TimeInterval = {
+        let saved = UserDefaults.standard.double(forKey: "fadeDelay")
+        return AppState.fadeDelays.contains(saved) ? saved : 2
+    }() {
+        didSet { UserDefaults.standard.set(fadeDelay, forKey: "fadeDelay"); notify() }
+    }
+
+    /// Échap n'est pris aux autres applis que s'il a quelque chose à éteindre.
+    var needsEscape: Bool { tool != .cursor || magnifierOn || boardOn }
+
+    /// Échap : éteint la loupe et le tableau blanc, puis repasse en mode souris.
     func escape() {
         magnifierOn = false
+        boardOn = false
         tool = .cursor
     }
 
