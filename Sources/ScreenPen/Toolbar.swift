@@ -165,8 +165,8 @@ final class ToolbarPanel: NSPanel {
         toolButtons[.magnifier] = magnifier
         let magnifierWrap = labeled(magnifier, Self.toolLabel(.magnifier))
         wrappers[.magnifier] = magnifierWrap
-        haloButton = BarButton(symbol: "circle.dashed", tip: "Curseur en évidence : anneau autour de la souris (⌃⌥H)") { AppState.shared.haloOn.toggle() }
-        spotlightButton = BarButton(symbol: "flashlight.on.fill", tip: "Spotlight : assombrit l'écran sauf autour de la souris (⌃⌥P)") { AppState.shared.spotlightOn.toggle() }
+        haloButton = BarButton(symbol: "circle.dashed", tip: "Curseur en évidence : anneau autour de la souris (⌃⌥H, Échap pour éteindre)") { AppState.shared.haloOn.toggle() }
+        spotlightButton = BarButton(symbol: "flashlight.on.fill", tip: "Spotlight : assombrit l'écran sauf autour de la souris (⌃⌥P, Échap pour éteindre)") { AppState.shared.spotlightOn.toggle() }
         boardButton = BarButton(symbol: "rectangle.fill", tip: "Tableau blanc : écran blanc pour écrire (⌃⌥B, Échap pour sortir)") { AppState.shared.toggleBoard() }
         let capture = BarButton(symbol: "camera.viewfinder", tip: "Capture : trace une zone, ou clique pour tout l'écran (⌃⌥S)") { [weak self] in self?.select(.capture) }
         toolButtons[.capture] = capture
@@ -179,7 +179,7 @@ final class ToolbarPanel: NSPanel {
         let haloWrap = labeled(haloButton, "Curseur")
         let spotWrap = labeled(spotlightButton, "Spotlight")
         let boardWrap = labeled(boardButton, "Tableau")
-        views += [magnifierWrap, haloWrap, spotWrap, boardWrap, captureWrap, micButton, recordButton, timerLabel, foldButton]
+        views += [magnifierWrap, haloWrap, spotWrap, boardWrap, captureWrap, labeled(micButton, "Micro"), labeled(recordButton, "Enregistrer"), timerLabel, foldButton]
 
         allViews = views
         updateExtraViews()
@@ -255,7 +255,7 @@ final class ToolbarPanel: NSPanel {
     /// Bouton posé au-dessus de son nom : une seule vue pour le bandeau et son mode réduit.
     private func labeled(_ button: BarButton, _ name: String) -> NSView {
         let label = NSTextField(labelWithString: name)
-        label.font = .systemFont(ofSize: 11, weight: .medium)
+        label.font = .systemFont(ofSize: 13)
         label.textColor = NSColor.white.withAlphaComponent(0.75)
         label.alignment = .center
         nameLabels.append(label)

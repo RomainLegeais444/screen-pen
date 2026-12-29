@@ -37,9 +37,9 @@ Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
 <img src="docs/exemple-capture.png" alt="La vignette de la capture dans le coin de l'écran" width="49%">
 </p>
 
-<p align="center"><img src="docs/toolbar.png" width="634" alt="Le bandeau complet de Screen Pen"></p>
+<p align="center"><img src="docs/toolbar.png" width="100%" alt="Le bandeau complet de Screen Pen"></p>
 
-Appli de 2 Mo, 9 fichiers Swift, aucune dépendance. 34 tests automatiques.
+Appli de 2 Mo, 9 fichiers Swift, aucune dépendance. 35 tests automatiques.
 
 ## Raccourcis
 
@@ -55,9 +55,9 @@ Appli de 2 Mo, 9 fichiers Swift, aucune dépendance. 34 tests automatiques.
 | **⌃⌥B** | Allumer ou éteindre le tableau blanc (Échap pour sortir) |
 | **⌃⌥ + molette** | Changer le zoom de la loupe |
 | **⌘Z** | Éteindre la loupe, sinon annuler le dernier tracé |
-| **Échap** | Revenir à la souris, éteindre la loupe |
+| **Échap** | Revenir à la souris, éteindre la loupe, l'anneau, le spotlight et le tableau blanc |
 
-⌘Z et Échap ne sont pris qu'en mode dessin ou loupe allumée : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
+⌘Z n'est pris qu'en mode dessin ou loupe allumée, Échap aussi quand l'anneau, le spotlight ou le tableau blanc est allumé : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
 
 ## Installer
 

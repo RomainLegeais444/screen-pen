@@ -37,9 +37,9 @@ The toolbar never shows up in your captures or recordings.
 <img src="docs/exemple-capture.png" alt="The capture thumbnail in the corner of the screen" width="49%">
 </p>
 
-<p align="center"><img src="docs/toolbar.png" width="634" alt="The full Screen Pen toolbar"></p>
+<p align="center"><img src="docs/toolbar.png" width="100%" alt="The full Screen Pen toolbar"></p>
 
-A 2 MB app, 9 Swift files, no dependencies. 34 automated tests.
+A 2 MB app, 9 Swift files, no dependencies. 35 automated tests.
 
 ## Shortcuts
 
@@ -55,9 +55,9 @@ A 2 MB app, 9 Swift files, no dependencies. 34 automated tests.
 | **⌃⌥B** | Turn the whiteboard on or off (Esc to leave) |
 | **⌃⌥ + scroll wheel** | Change the magnifier zoom |
 | **⌘Z** | Turn the magnifier off, otherwise undo the last stroke |
-| **Esc** | Back to the mouse, turn the magnifier off |
+| **Esc** | Back to the mouse, turn off the magnifier, ring, spotlight and whiteboard |
 
-⌘Z and Esc are only taken while you draw or the magnifier is on: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
+⌘Z is only taken while you draw or the magnifier is on, Esc also while the ring, spotlight or whiteboard is on: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
 
 ## Install
 

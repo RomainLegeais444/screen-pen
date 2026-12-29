@@ -124,10 +124,18 @@ final class AppState {
     /// Tableau blanc : fond blanc uni sur tous les écrans, le dessin reste par-dessus.
     var boardOn = false { didSet { if boardOn != oldValue { notify() } } }
 
-    /// Allume ou éteint le tableau blanc ; allumé, il passe en mode dessin pour qu'on puisse écrire dessus.
+    private var boardOpenedFromMouse = false
+
+    /// Allume ou éteint le tableau blanc. Ouvert depuis le mode souris, il passe en dessin, puis rend la souris en se fermant.
     func toggleBoard() {
-        boardOn.toggle()
-        if boardOn, tool == .cursor { tool = lastDrawTool }
+        if boardOn {
+            boardOn = false
+            if boardOpenedFromMouse { tool = .cursor }
+        } else {
+            boardOpenedFromMouse = tool == .cursor
+            boardOn = true
+            if tool == .cursor { tool = lastDrawTool }
+        }
     }
 
     /// Durées de l'encre qui s'efface (secondes), réglables dans le menu de la barre des menus.
@@ -140,11 +148,13 @@ final class AppState {
     }
 
     /// Échap n'est pris aux autres applis que s'il a quelque chose à éteindre.
-    var needsEscape: Bool { tool != .cursor || magnifierOn || boardOn }
+    var needsEscape: Bool { tool != .cursor || magnifierOn || boardOn || haloOn || spotlightOn }
 
-    /// Échap : éteint la loupe et le tableau blanc, puis repasse en mode souris.
+    /// Échap : éteint la loupe, l'anneau, le spotlight et le tableau blanc, puis repasse en mode souris.
     func escape() {
         magnifierOn = false
+        haloOn = false
+        spotlightOn = false
         boardOn = false
         tool = .cursor
     }

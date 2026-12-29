@@ -191,6 +191,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let favoritesItem = NSMenuItem(title: "Favoris du bandeau réduit", action: nil, keyEquivalent: "")
         favoritesItem.submenu = favorites
         menu.addItem(favoritesItem)
+        // Toujours accessibles, même quand le bandeau réduit cache leurs boutons.
+        add(menu, "Curseur en évidence (⌃⌥H)", #selector(toggleHalo)).state = state.haloOn ? .on : .off
+        add(menu, "Spotlight (⌃⌥P)", #selector(toggleSpotlight)).state = state.spotlightOn ? .on : .off
+        add(menu, "Tableau blanc (⌃⌥B)", #selector(toggleBoard)).state = state.boardOn ? .on : .off
         let zooms = NSMenu()
         for zoom in AppState.magnifierZooms {
             let item = add(zooms, "×" + String(format: zoom == zoom.rounded() ? "%.0f" : "%.1f", zoom).replacingOccurrences(of: ".", with: ","), #selector(pickZoom(_:)))
@@ -237,6 +241,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             toolbar.orderFrontRegardless()
         }
     }
+
+    @objc private func toggleHalo() { state.haloOn.toggle() }
+    @objc private func toggleSpotlight() { state.spotlightOn.toggle() }
+    @objc private func toggleBoard() { state.toggleBoard() }
 
     @objc private func toggleCopyCaptures() { state.copyCaptures.toggle() }
 
