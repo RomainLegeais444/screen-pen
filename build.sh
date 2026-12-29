@@ -20,7 +20,7 @@ echo "2/4 Assemblage de l'appli…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp ".build/release/ScreenPen" "$APP/Contents/MacOS/ScreenPen"
-# Icône Icon Composer (blanche en mode clair, sombre en mode sombre) compilée en Assets.car + AppIcon.icns de secours.
+# Icône Icon Composer (S blanc sur rouge, S rouge sur noir en mode sombre) compilée en Assets.car + AppIcon.icns de secours.
 xcrun actool Resources/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \
     --minimum-deployment-target 26.0 --app-icon AppIcon --output-partial-info-plist "$STAGE/icone-partiel.plist" >/dev/null
 [ -f "$APP/Contents/Resources/Assets.car" ] || { echo "Erreur : l'icône n'a pas été compilée."; exit 1; }
