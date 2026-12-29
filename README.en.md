@@ -35,6 +35,8 @@ The toolbar never shows up in your captures or recordings.
 <img src="docs/exemple-loupe.png" alt="The round magnifier enlarges the circled figure" width="49%">
 <img src="docs/exemple-enregistrement.png" alt="Recording in progress: red timer on the toolbar while a figure gets circled" width="49%">
 <img src="docs/exemple-capture.png" alt="The capture thumbnail in the corner of the screen" width="49%">
+<img src="docs/exemple-spotlight.png" alt="The screen darkens except around the mouse, circled by a red ring" width="49%">
+<img src="docs/exemple-tableau.png" alt="A diagram drawn on the whiteboard" width="49%">
 </p>
 
 <p align="center"><img src="docs/toolbar.png" width="100%" alt="The full Screen Pen toolbar"></p>

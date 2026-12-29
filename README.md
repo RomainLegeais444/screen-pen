@@ -35,6 +35,8 @@ Le bandeau n'apparaît jamais dans vos captures ni dans vos vidéos.
 <img src="docs/exemple-loupe.png" alt="La loupe ronde grossit le chiffre entouré" width="49%">
 <img src="docs/exemple-enregistrement.png" alt="Enregistrement en cours : minuteur rouge dans le bandeau pendant qu'on entoure un chiffre" width="49%">
 <img src="docs/exemple-capture.png" alt="La vignette de la capture dans le coin de l'écran" width="49%">
+<img src="docs/exemple-spotlight.png" alt="L'écran s'assombrit sauf autour de la souris, entourée d'un anneau rouge" width="49%">
+<img src="docs/exemple-tableau.png" alt="Un schéma dessiné sur le tableau blanc" width="49%">
 </p>
 
 <p align="center"><img src="docs/toolbar.png" width="100%" alt="Le bandeau complet de Screen Pen"></p>
