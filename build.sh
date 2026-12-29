@@ -2,6 +2,7 @@
 # Compile Screen Pen, assemble l'appli, la signe et l'installe dans /Applications.
 # Usage : ./build.sh            (construit et installe)
 #         ./build.sh --no-install
+#         ./build.sh --dmg      (fichier à télécharger, puce Apple et Intel, dans build/)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -14,12 +15,16 @@ trap 'rm -rf "$STAGE"' EXIT
 APP="$STAGE/$APP_NAME.app"
 
 echo "1/4 Compilation…"
-swift build -c release
+ARCHS=()
+# Le fichier à télécharger tourne sur les deux familles de Mac ; la version locale, sur celui qui compile.
+[ "${1:-}" = "--dmg" ] && ARCHS=(--arch arm64 --arch x86_64)
+swift build -c release ${ARCHS[@]+"${ARCHS[@]}"}
+BIN="$(swift build -c release ${ARCHS[@]+"${ARCHS[@]}"} --show-bin-path)/ScreenPen"
 
 echo "2/4 Assemblage de l'appli…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp ".build/release/ScreenPen" "$APP/Contents/MacOS/ScreenPen"
+cp "$BIN" "$APP/Contents/MacOS/ScreenPen"
 # Icône Icon Composer (S blanc sur rouge, en mode clair comme en mode sombre) compilée en Assets.car + AppIcon.icns de secours.
 xcrun actool Resources/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \
     --minimum-deployment-target 26.0 --app-icon AppIcon --output-partial-info-plist "$STAGE/icone-partiel.plist" >/dev/null
@@ -65,6 +70,17 @@ if [ "${1:-}" = "--no-install" ]; then
     mkdir -p build
     cp -R "$APP" "build/$APP_NAME.app"
     echo "4/4 Installation ignorée. Appli : build/$APP_NAME.app"
+    exit 0
+fi
+
+if [ "${1:-}" = "--dmg" ]; then
+    echo "4/4 Fichier à télécharger…"
+    DMG="build/Screen-Pen.dmg"
+    mkdir -p build "$STAGE/dmg"
+    cp -R "$APP" "$STAGE/dmg/$APP_NAME.app"
+    ln -s /Applications "$STAGE/dmg/Applications"
+    hdiutil create -volname "$APP_NAME" -srcfolder "$STAGE/dmg" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+    echo "Terminé : $DMG"
     exit 0
 fi
 

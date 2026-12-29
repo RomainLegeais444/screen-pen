@@ -9,6 +9,9 @@ Une appli Mac native, gratuite et open source : un petit bandeau flottant pour d
 
 Construite entièrement avec Claude Code, par un entrepreneur qui ne code pas. Utilisée tous les jours pour mes démos et mes formations.
 
+<p align="center"><a href="https://github.com/RomainLegeais444/screen-pen/releases/latest/download/Screen-Pen.dmg"><b>⬇ Télécharger Screen Pen pour Mac</b></a><br>
+Gratuit, macOS 15 ou plus récent, puce Apple ou Intel. <a href="#installer">Comment l'installer</a></p>
+
 <p align="center"><img src="docs/demo.gif" width="100%" alt="Démonstration : stylo, flèche, surligneur, cadre, trait temporaire, texte, annulation et capture"></p>
 
 <p align="center"><a href="docs/demo.mp4">Voir la démo en haute définition (40 secondes)</a></p>
@@ -63,6 +66,22 @@ Appli de 2 Mo, 9 fichiers Swift, aucune dépendance. 35 tests automatiques.
 
 ## Installer
 
+Sans Terminal, en cinq étapes.
+
+1. **Téléchargez** [Screen-Pen.dmg](https://github.com/RomainLegeais444/screen-pen/releases/latest/download/Screen-Pen.dmg), puis ouvrez-le.
+2. **Glissez** Screen Pen sur le dossier Applications, à côté.
+3. **Ouvrez** Screen Pen depuis Applications. macOS affiche un avertissement et refuse : c'est normal, cliquez sur « Terminé » (surtout pas « Placer dans la corbeille »).
+4. **Autorisez-la une fois** : menu Apple, Réglages Système, « Confidentialité et sécurité ». Descendez jusqu'à « Sécurité », cliquez sur « Ouvrir quand même », puis tapez le mot de passe de votre Mac. Le bouton reste affiché environ une heure après l'étape 3.
+5. Le bandeau apparaît : c'est prêt.
+
+Pourquoi cet avertissement ? L'appli est gratuite et n'est pas passée par la vérification payante d'Apple. Son code est public, vous pouvez le lire ici ou la compiler vous-même (plus bas). [L'aide d'Apple sur cette étape](https://support.apple.com/fr-fr/guide/mac-help/mh40616/mac).
+
+**Mettre à jour** : quittez Screen Pen depuis l'icône crayon, puis refaites les étapes 1 à 4 en remplaçant l'ancienne. **Désinstaller** : quittez-la et mettez-la à la corbeille.
+
+Au premier usage, macOS demande l'autorisation **Enregistrement de l'écran**, et **Micro** si vous l'allumez. Pas d'icône dans le Dock : tout se règle depuis l'icône crayon de la barre des menus (afficher ou masquer le bandeau, favoris, dossiers, lancement à l'ouverture, quitter).
+
+### Compiler soi-même (développeurs)
+
 Prérequis : macOS 15 ou plus récent, et Xcode 26 ou plus récent (pour Swift 6 et le compilateur d'icône).
 
 ```bash
@@ -72,9 +91,7 @@ cd screen-pen
 open "/Applications/Screen Pen.app"
 ```
 
-`./build.sh` compile l'appli, la signe et l'installe dans Applications. `./build.sh --no-install` la construit seulement dans `build/`.
-
-Au premier usage, macOS demande l'autorisation **Enregistrement de l'écran**, et **Micro** si vous l'allumez. Pas d'icône dans le Dock : tout se règle depuis l'icône crayon de la barre des menus (afficher ou masquer le bandeau, favoris, dossiers, lancement à l'ouverture, quitter).
+`./build.sh` compile l'appli, la signe et l'installe dans Applications. `./build.sh --no-install` la construit seulement dans `build/`. `./build.sh --dmg` prépare le fichier à télécharger.
 
 ## Bon à savoir
 

@@ -9,6 +9,9 @@ A free and open source native Mac app: a small floating toolbar to draw over any
 
 Built entirely with Claude Code, by an entrepreneur who does not code. Used every day for my demos and training sessions.
 
+<p align="center"><a href="https://github.com/RomainLegeais444/screen-pen/releases/latest/download/Screen-Pen.dmg"><b>⬇ Download Screen Pen for Mac</b></a><br>
+Free, macOS 15 or later, Apple silicon or Intel. <a href="#install">How to install it</a></p>
+
 <p align="center"><img src="docs/demo.gif" width="100%" alt="Demo: pen, arrow, highlighter, rectangle, temporary stroke, text, undo and capture"></p>
 
 <p align="center"><a href="docs/demo.mp4">Watch the demo in high definition (40 seconds)</a></p>
@@ -63,6 +66,22 @@ A 2 MB app, 9 Swift files, no dependencies. 35 automated tests.
 
 ## Install
 
+No Terminal, five steps.
+
+1. **Download** [Screen-Pen.dmg](https://github.com/RomainLegeais444/screen-pen/releases/latest/download/Screen-Pen.dmg), then open it.
+2. **Drag** Screen Pen onto the Applications folder next to it.
+3. **Open** Screen Pen from Applications. macOS shows a warning and refuses: this is expected, click "Done" (not "Move to Trash").
+4. **Allow it once**: Apple menu, System Settings, "Privacy & Security". Scroll down to "Security", click "Open Anyway", then type your Mac password. The button stays there for about an hour after step 3.
+5. The toolbar appears: you are ready.
+
+Why the warning? The app is free and has not gone through Apple's paid verification. Its code is public: read it here, or build it yourself (see below). [Apple's help on this step](https://support.apple.com/guide/mac-help/mh40616/mac).
+
+**Update**: quit Screen Pen from the pencil icon, then repeat steps 1 to 4 and replace the old one. **Uninstall**: quit it and move it to the Trash.
+
+On first use, macOS asks for the **Screen Recording** permission, and for the **Microphone** if you turn it on. There is no Dock icon: everything is set from the pencil icon in the menu bar (show or hide the toolbar, favorites, folders, launch at login, quit).
+
+### Build it yourself (developers)
+
 Requirements: macOS 15 or later, and Xcode 26 or later (for Swift 6 and the icon compiler).
 
 ```bash
@@ -72,9 +91,7 @@ cd screen-pen
 open "/Applications/Screen Pen.app"
 ```
 
-`./build.sh` compiles the app, signs it and installs it in Applications. `./build.sh --no-install` only builds it into `build/`.
-
-On first use, macOS asks for the **Screen Recording** permission, and for the **Microphone** if you turn it on. There is no Dock icon: everything is set from the pencil icon in the menu bar (show or hide the toolbar, favorites, folders, launch at login, quit).
+`./build.sh` compiles the app, signs it and installs it in Applications. `./build.sh --no-install` only builds it into `build/`. `./build.sh --dmg` makes the downloadable file.
 
 ## Good to know
 
