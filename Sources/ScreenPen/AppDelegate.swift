@@ -2,16 +2,10 @@ import AppKit
 import Carbon.HIToolbox
 import ServiceManagement
 
-/// Fenêtre transparente plein écran qui porte le calque de dessin.
-final class OverlayPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
-    override var canBecomeMain: Bool { false }
-}
-
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let state = AppState.shared
     private var toolbar: ToolbarPanel!
-    private var overlays: [OverlayPanel] = []
+    private let overlays = Overlays()
     private var statusItem: NSStatusItem!
     private let magnifier = MagnifierController()
 
@@ -39,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return [magnifier.windowNumber]
         }
 
-        rebuildOverlays()
+        syncOverlays()
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged),
                                                name: NSApplication.didChangeScreenParametersNotification, object: nil)
         state.onChange { [weak self] in self?.applyTool(); self?.magnifier.sync(); self?.syncPointer() }
@@ -50,35 +44,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: Calques
 
     @objc private func screensChanged() {
-        rebuildOverlays()
+        syncOverlays()
         keepToolbarOnScreen()
         magnifier.screensChanged()
     }
 
-    private func rebuildOverlays() {
-        overlays.forEach { $0.close() }
-        state.history.removeAll()
-        overlays = NSScreen.screens.map { screen in
-            let panel = OverlayPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel],
-                                     backing: .buffered, defer: false)
-            panel.isOpaque = false
-            panel.backgroundColor = .clear
-            panel.hasShadow = false
-            panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
-            panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-            panel.hidesOnDeactivate = false
-            panel.isReleasedWhenClosed = false
-            panel.becomesKeyOnlyIfNeeded = true
-            panel.contentView = CanvasView(frame: NSRect(origin: .zero, size: screen.frame.size))
-            panel.setFrame(screen.frame, display: true)
+    private func syncOverlays() {
+        overlays.sync(with: Overlays.connectedDisplays())
+        for (_, panel) in overlays.panels {
             panel.ignoresMouseEvents = state.tool == .cursor
             panel.orderFrontRegardless()
-            return panel
         }
         toolbar.orderFrontRegardless()
     }
 
-    private var canvases: [CanvasView] { overlays.compactMap { $0.contentView as? CanvasView } }
+    private var canvases: [CanvasView] { overlays.canvases }
 
     /// Halo et spotlight suivent la souris : on redessine les calques seulement quand elle bouge.
     private func syncPointer() {
@@ -106,7 +86,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func applyTool() {
         let passThrough = state.tool == .cursor
-        for panel in overlays { panel.ignoresMouseEvents = passThrough }
+        for (_, panel) in overlays.panels { panel.ignoresMouseEvents = passThrough }
         canvases.forEach { $0.commitText() }
         // Échap n'est pris que s'il a quelque chose à éteindre (dessin ou loupe).
         if state.needsEscape {

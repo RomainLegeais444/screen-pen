@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 
 APP_NAME="Screen Pen"
 BUNDLE_ID="studio.liberum.screenpen"
-VERSION="1.0.0"
+VERSION="1.0.1"
 # Assemblage hors du Bureau : iCloud y colle des attributs Finder que codesign refuse.
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
