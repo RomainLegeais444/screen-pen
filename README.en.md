@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Screen Pen icon"></p>
+<p align="center"><img src="docs/presentation-vague-en.jpg" width="100%" alt="A surfer on a wave, circled in red with Screen Pen: You circle it. It keeps going."></p>
+
+<p align="center"><img src="docs/icon.png" width="96" alt="Screen Pen icon"></p>
 
 <h1 align="center">Screen Pen</h1>
 
@@ -17,6 +19,8 @@ Free, macOS 15 or later, Apple silicon or Intel. <a href="#install">How to insta
 <p align="center"><a href="docs/demo.mp4">Watch the demo in high definition (40 seconds)</a></p>
 
 ## What it does
+
+<p align="center"><img src="docs/presentation-ici-en.png" width="100%" alt="Look here, circled in red with an arrow, and the Screen Pen toolbar"></p>
 
 1. **Draw over anything**: pen, highlighter, line, arrow, rectangle, circle and text. Hold Shift for straight lines, squares and perfect circles.
 2. **Point without leaving marks**: the temporary stroke fades out by itself, after two seconds by default (adjustable, see 12), like a laser pointer.
@@ -65,6 +69,8 @@ A 2 MB app, 9 Swift files, no dependencies. 35 automated tests.
 ⌘Z is only taken while you draw or the magnifier is on, Esc also while the ring, spotlight or whiteboard is on: the rest of the time, your other apps keep them. Shortcuts work on AZERTY and QWERTY keyboards.
 
 ## Install
+
+<p align="center"><img src="docs/presentation-peinture-en.jpg" width="100%" alt="A white paint stroke pours out of a laptop screen: Draw on your screen."></p>
 
 No Terminal, five steps.
 

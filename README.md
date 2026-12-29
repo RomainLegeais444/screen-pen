@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Icône de Screen Pen"></p>
+<p align="center"><img src="docs/presentation-vague.jpg" width="100%" alt="Un surfeur sur une vague, entouré en rouge avec Screen Pen : « Tu entoures. Ça continue. »"></p>
+
+<p align="center"><img src="docs/icon.png" width="96" alt="Icône de Screen Pen"></p>
 
 <h1 align="center">Screen Pen</h1>
 
@@ -17,6 +19,8 @@ Gratuit, macOS 15 ou plus récent, puce Apple ou Intel. <a href="#installer">Com
 <p align="center"><a href="docs/demo.mp4">Voir la démo en haute définition (40 secondes)</a></p>
 
 ## Ce qu'elle fait
+
+<p align="center"><img src="docs/presentation-ici.png" width="100%" alt="« Regarde ici. » entouré et fléché en rouge, avec le bandeau de Screen Pen"></p>
 
 1. **Dessiner par-dessus tout** : stylo, surligneur, ligne, flèche, cadre, cercle et texte. Maj donne une ligne bien droite, un carré, un rond parfait.
 2. **Montrer sans laisser de trace** : le trait temporaire s'efface tout seul, au bout de deux secondes par défaut (durée réglable, voir 12), comme un pointeur laser.
@@ -65,6 +69,8 @@ Appli de 2 Mo, 9 fichiers Swift, aucune dépendance. 35 tests automatiques.
 ⌘Z n'est pris qu'en mode dessin ou loupe allumée, Échap aussi quand l'anneau, le spotlight ou le tableau blanc est allumé : le reste du temps, ils restent à vos autres applis. Les raccourcis marchent en AZERTY comme en QWERTY.
 
 ## Installer
+
+<p align="center"><img src="docs/presentation-peinture.jpg" width="100%" alt="Un trait de peinture blanche sort de l'écran d'un ordinateur : « Dessine sur ton écran. »"></p>
 
 Sans Terminal, en cinq étapes.
 
